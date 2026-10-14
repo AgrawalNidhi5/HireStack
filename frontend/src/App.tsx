@@ -15,6 +15,7 @@ import { RecruiterDashboardPage } from './pages/RecruiterDashboardPage';
 import { RecruiterJobsPage } from './pages/RecruiterJobsPage';
 import { PostJobPage } from './pages/PostJobPage';
 import { ApplicantsPage } from './pages/ApplicantsPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export const App: React.FC = () => {
@@ -87,6 +88,16 @@ export const App: React.FC = () => {
                 element={
                   <ProtectedRoute allowedRoles={['RECRUITER']}>
                     <ApplicantsPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              {/* Admin Protected Routes */}
+              <Route
+                path="/admin/dashboard"
+                element={
+                  <ProtectedRoute allowedRoles={['ADMIN']}>
+                    <AdminDashboardPage />
                   </ProtectedRoute>
                 }
               />

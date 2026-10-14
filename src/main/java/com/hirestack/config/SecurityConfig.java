@@ -64,9 +64,10 @@ public class SecurityConfig {
 
                         // Static resources and SPA pages
                         .requestMatchers("/", "/index.html", "/assets/**", "/*.svg", "/*.ico", "/*.png", "/*.js", "/*.css").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/login", "/register", "/jobs", "/student/**", "/recruiter/**", "/unauthorized").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/login", "/register", "/jobs", "/student/**", "/recruiter/**", "/admin/**", "/unauthorized").permitAll()
 
-                        // Public API endpoints
+                        // Public API & Documentation endpoints
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/swagger-resources/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/jobs", "/api/jobs/**").permitAll()
 

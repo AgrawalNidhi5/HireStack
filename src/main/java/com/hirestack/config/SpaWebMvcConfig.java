@@ -19,8 +19,10 @@ public class SpaWebMvcConfig implements WebMvcConfigurer {
                 .addResolver(new PathResourceResolver() {
                     @Override
                     protected Resource getResource(String resourcePath, Resource location) throws IOException {
-                        // Do not route /api requests to index.html
-                        if (resourcePath.startsWith("api/")) {
+                        // Do not route /api, /swagger-ui, or /v3/api-docs requests to index.html
+                        if (resourcePath.startsWith("api/")
+                                || resourcePath.startsWith("swagger-ui")
+                                || resourcePath.startsWith("v3/api-docs")) {
                             return null;
                         }
                         Resource requestedResource = location.createRelative(resourcePath);

@@ -121,6 +121,19 @@ export const Navbar: React.FC = () => {
                 </Link>
               </>
             )}
+
+            {user?.role === 'ADMIN' && (
+              <Link
+                to="/admin/dashboard"
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive('/admin/dashboard')
+                    ? 'bg-rose-50 text-rose-600 font-semibold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                }`}
+              >
+                Admin Console
+              </Link>
+            )}
           </nav>
 
           {/* User profile / Auth buttons */}
@@ -235,6 +248,16 @@ export const Navbar: React.FC = () => {
                 + Post Job
               </Link>
             </>
+          )}
+
+          {user?.role === 'ADMIN' && (
+            <Link
+              to="/admin/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-base font-semibold text-rose-600 bg-rose-50"
+            >
+              Admin Console
+            </Link>
           )}
 
           <div className="pt-3 border-t border-slate-100">

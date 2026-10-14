@@ -7,6 +7,8 @@ import com.hirestack.dto.RecruiterDashboardResponse;
 import com.hirestack.entity.Job;
 import com.hirestack.service.ApplicationService;
 import com.hirestack.service.JobService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +20,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/recruiter")
+@Tag(name = "Recruiter Operations", description = "Endpoints for job postings, status toggling, and applicant review (Requires ROLE_RECRUITER)")
 public class RecruiterController {
 
     private final JobService jobService;
@@ -29,6 +32,7 @@ public class RecruiterController {
     }
 
     @GetMapping("/dashboard")
+    @Operation(summary = "Get recruiter dashboard metrics", description = "Retrieves live statistics: total jobs, active jobs, applicant counts, and pipeline status breakdown.")
     public ResponseEntity<RecruiterDashboardResponse> dashboard(Authentication authentication) {
         return ResponseEntity.ok(
                 applicationService.getRecruiterDashboard(authentication.getName())
@@ -36,6 +40,7 @@ public class RecruiterController {
     }
 
     @PostMapping("/jobs")
+    @Operation(summary = "Publish new job opening", description = "Creates a new job listing associated with the authenticated recruiter.")
     public ResponseEntity<JobResponse> createJob(
             @Valid @RequestBody JobRequest request,
             Authentication authentication) {
@@ -47,6 +52,7 @@ public class RecruiterController {
     }
 
     @GetMapping("/jobs")
+    @Operation(summary = "List recruiter's jobs", description = "Returns all jobs posted by the authenticated recruiter.")
     public ResponseEntity<List<JobResponse>> getMyJobs(Authentication authentication) {
         List<JobResponse> jobs = jobService.getJobsByRecruiter(authentication.getName())
                 .stream()
@@ -57,6 +63,7 @@ public class RecruiterController {
     }
 
     @PutMapping("/jobs/{id}")
+    @Operation(summary = "Update job details", description = "Updates job requirements. Enforces recruiter ownership check.")
     public ResponseEntity<JobResponse> updateJob(
             @PathVariable Long id,
             @Valid @RequestBody JobRequest request,
@@ -67,6 +74,7 @@ public class RecruiterController {
     }
 
     @PatchMapping("/jobs/{id}/toggle-status")
+    @Operation(summary = "Toggle job active status", description = "Switches job status between Active and Closed.")
     public ResponseEntity<JobResponse> toggleJobStatus(
             @PathVariable Long id,
             Authentication authentication) {
@@ -76,6 +84,7 @@ public class RecruiterController {
     }
 
     @DeleteMapping("/jobs/{id}")
+    @Operation(summary = "Delete job listing", description = "Permanently deletes job requisition. Enforces recruiter ownership.")
     public ResponseEntity<Map<String, String>> deleteJob(
             @PathVariable Long id,
             Authentication authentication) {
@@ -85,6 +94,7 @@ public class RecruiterController {
     }
 
     @GetMapping("/jobs/{id}/applicants")
+    @Operation(summary = "Get applicants for job", description = "Retrieves candidate applications for a specific job owned by the recruiter.")
     public ResponseEntity<List<ApplicationResponse>> getJobApplicants(
             @PathVariable Long id,
             Authentication authentication) {

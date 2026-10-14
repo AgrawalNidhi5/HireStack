@@ -22,7 +22,9 @@ export const LoginPage: React.FC = () => {
     try {
       await login(email, password);
       const user = JSON.parse(localStorage.getItem('hirestack_user') || '{}');
-      if (user.role === 'RECRUITER') {
+      if (user.role === 'ADMIN') {
+        navigate('/admin/dashboard');
+      } else if (user.role === 'RECRUITER') {
         navigate('/recruiter/dashboard');
       } else {
         navigate('/student/dashboard');
@@ -47,6 +49,12 @@ export const LoginPage: React.FC = () => {
     setError(null);
   };
 
+  const fillDemoAdmin = () => {
+    setEmail('admin@hirestack.com');
+    setPassword('REMOVED_ADMIN_PASSWORD');
+    setError(null);
+  };
+
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md space-y-8 bg-white p-8 rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-100">
@@ -68,20 +76,27 @@ export const LoginPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
             <span>Placement Interview Quick Fill:</span>
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={fillDemoStudent}
-              className="text-xs py-1.5 px-2.5 bg-white hover:bg-slate-100 text-slate-700 font-medium rounded-lg border border-slate-200 transition-colors text-center"
+              className="text-xs py-1.5 px-2 bg-white hover:bg-slate-100 text-slate-700 font-medium rounded-lg border border-slate-200 transition-colors text-center"
             >
-              Demo Student
+              Student
             </button>
             <button
               type="button"
               onClick={fillDemoRecruiter}
-              className="text-xs py-1.5 px-2.5 bg-white hover:bg-slate-100 text-slate-700 font-medium rounded-lg border border-slate-200 transition-colors text-center"
+              className="text-xs py-1.5 px-2 bg-white hover:bg-slate-100 text-slate-700 font-medium rounded-lg border border-slate-200 transition-colors text-center"
             >
-              Demo Recruiter
+              Recruiter
+            </button>
+            <button
+              type="button"
+              onClick={fillDemoAdmin}
+              className="text-xs py-1.5 px-2 bg-white hover:bg-slate-100 text-indigo-700 font-medium rounded-lg border border-indigo-200 bg-indigo-50/50 transition-colors text-center"
+            >
+              Admin
             </button>
           </div>
         </div>
