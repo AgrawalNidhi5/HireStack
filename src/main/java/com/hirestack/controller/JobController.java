@@ -23,11 +23,22 @@ public class JobController {
     }
 
     @GetMapping
-    @Operation(summary = "Search and list jobs", description = "Retrieves active job listings with optional keyword, location, and employment type filters.")
-    public ResponseEntity<List<JobResponse>> getAllJobs(
+    @Operation(summary = "Search and list jobs", description = "Retrieves active job listings with optional keyword, location, employment type filters, and optional pagination (page, size).")
+    public ResponseEntity<?> getAllJobs(
             @Parameter(description = "Keyword matching title, company, or skills") @RequestParam(required = false) String keyword,
             @Parameter(description = "Filter by job location") @RequestParam(required = false) String location,
-            @Parameter(description = "Filter by employment type (Full-Time, Internship, etc.)") @RequestParam(required = false) String jobType) {
+            @Parameter(description = "Filter by employment type (Full-Time, Internship, etc.)") @RequestParam(required = false) String jobType,
+            @Parameter(description = "Page number (0-indexed)") @RequestParam(required = false) Integer page,
+            @Parameter(description = "Page size (default: 10)") @RequestParam(required = false) Integer size) {
+
+        if (page != null) {
+            int pageSize = (size != null && size > 0) ? size : 10;
+            org.springframework.data.domain.Pageable pageable =
+                    org.springframework.data.domain.PageRequest.of(page, pageSize);
+            org.springframework.data.domain.Page<JobResponse> pagedResponse =
+                    jobService.getAllJobsPaged(keyword, location, jobType, pageable).map(JobResponse::new);
+            return ResponseEntity.ok(pagedResponse);
+        }
 
         List<Job> jobs = jobService.getAllJobs(keyword, location, jobType);
 

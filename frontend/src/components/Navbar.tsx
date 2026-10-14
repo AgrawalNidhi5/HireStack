@@ -13,11 +13,14 @@ import {
   User as UserIcon,
 } from 'lucide-react';
 
+import { ProfileModal } from './ProfileModal';
+
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, isStudent, isRecruiter, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -140,17 +143,24 @@ export const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated && user ? (
               <div className="flex items-center gap-3 pl-3 border-l border-slate-200">
-                <div className="flex flex-col text-right">
-                  <span className="text-sm font-semibold text-slate-800 leading-none">
-                    {user.name}
-                  </span>
-                  <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider mt-0.5">
-                    {user.role}
-                  </span>
-                </div>
-                <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 font-bold text-xs">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen(true)}
+                  className="flex items-center gap-2.5 text-left p-1 rounded-lg hover:bg-slate-50 transition-colors"
+                  title="View Account Profile"
+                >
+                  <div className="flex flex-col text-right">
+                    <span className="text-sm font-semibold text-slate-800 leading-none">
+                      {user.name}
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider mt-0.5">
+                      {user.role}
+                    </span>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 font-bold text-xs hover:border-indigo-400">
+                    {user.name.charAt(0).toUpperCase()}
+                  </div>
+                </button>
                 <button
                   onClick={handleLogout}
                   title="Logout"
@@ -296,6 +306,9 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Account Profile Modal */}
+      <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
     </header>
   );
 };

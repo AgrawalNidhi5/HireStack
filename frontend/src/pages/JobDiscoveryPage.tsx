@@ -15,6 +15,8 @@ import {
   CheckCircle2,
   Building2,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 export const JobDiscoveryPage: React.FC = () => {
@@ -30,6 +32,11 @@ export const JobDiscoveryPage: React.FC = () => {
   const [location, setLocation] = useState('');
   const [jobType, setJobType] = useState('');
 
+  // Pagination states
+  const [page, setPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalElements, setTotalElements] = useState(0);
+
   // Selected job for detail modal
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [applyLoading, setApplyLoading] = useState(false);
@@ -39,12 +46,16 @@ export const JobDiscoveryPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const data = await jobService.getJobs({
+      const data = await jobService.getPagedJobs({
         keyword: keyword || undefined,
         location: location || undefined,
         jobType: jobType || undefined,
+        page,
+        size: 6,
       });
-      setJobs(data);
+      setJobs(data.content);
+      setTotalPages(data.totalPages);
+      setTotalElements(data.totalElements);
     } catch (err: any) {
       setError(err.message || 'Failed to load jobs');
     } finally {
@@ -63,10 +74,15 @@ export const JobDiscoveryPage: React.FC = () => {
     }
   };
 
+  // Reset to page 0 when filters change
+  useEffect(() => {
+    setPage(0);
+  }, [keyword, location, jobType]);
+
   useEffect(() => {
     fetchJobs();
     fetchAppliedJobs();
-  }, [keyword, location, jobType]);
+  }, [keyword, location, jobType, page]);
 
   const handleApply = async (job: Job) => {
     if (!isAuthenticated) {
@@ -214,8 +230,13 @@ export const JobDiscoveryPage: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <p className="text-sm font-semibold text-slate-700">
-            {loading ? 'Searching openings...' : `Showing ${jobs.length} open position${jobs.length === 1 ? '' : 's'}`}
+            {loading ? 'Searching openings...' : `Showing ${jobs.length} of ${totalElements} open position${totalElements === 1 ? '' : 's'}`}
           </p>
+          {totalPages > 1 && (
+            <span className="text-xs text-slate-500 font-medium">
+              Page {page + 1} of {totalPages}
+            </span>
+          )}
         </div>
 
         {loading ? (
@@ -252,6 +273,45 @@ export const JobDiscoveryPage: React.FC = () => {
                 Clear Search Filters
               </button>
             )}
+          </div>
+        )}
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+            <button
+              onClick={() => setPage((prev) => Math.max(prev - 1, 0))}
+              disabled={page === 0 || loading}
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Previous</span>
+            </button>
+
+            <div className="flex items-center gap-1.5">
+              {Array.from({ length: totalPages }).map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setPage(idx)}
+                  className={`w-7 h-7 text-xs font-semibold rounded-lg transition-all ${
+                    page === idx
+                      ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-200'
+                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => setPage((prev) => Math.min(prev + 1, totalPages - 1))}
+              disabled={page >= totalPages - 1 || loading}
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         )}
       </div>

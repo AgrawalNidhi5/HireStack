@@ -1,4 +1,4 @@
-import { AuthResponse, User } from '../types';
+import { AuthResponse, User, UserProfile } from '../types';
 import { request, setAuthToken } from './api';
 
 export const authService = {
@@ -52,6 +52,10 @@ export const authService = {
     } catch {
       return null;
     }
+  },
+
+  async getProfile(): Promise<UserProfile> {
+    return request<UserProfile>('/users/profile');
   },
 
   getStoredUser(): User | null {

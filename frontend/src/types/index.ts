@@ -89,3 +89,21 @@ export interface ApiError {
   path?: string;
   validationErrors?: Record<string, string>;
 }
+
+export interface PageResponse<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  size: number;
+  number: number;
+  first: boolean;
+  last: boolean;
+}
+
+export interface UserProfile {
+  id: number;
+  name: string;
+  email: string;
+  role: Role;
+  createdAt: string;
+}

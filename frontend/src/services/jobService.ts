@@ -1,4 +1,4 @@
-import { Job, JobRequest } from '../types';
+import { Job, JobRequest, PageResponse } from '../types';
 import { request } from './api';
 
 export const jobService = {
@@ -11,6 +11,25 @@ export const jobService = {
     const qs = query.toString();
     const endpoint = `/jobs${qs ? `?${qs}` : ''}`;
     return request<Job[]>(endpoint);
+  },
+
+  async getPagedJobs(params?: {
+    keyword?: string;
+    location?: string;
+    jobType?: string;
+    page?: number;
+    size?: number;
+  }): Promise<PageResponse<Job>> {
+    const query = new URLSearchParams();
+    if (params?.keyword) query.set('keyword', params.keyword);
+    if (params?.location) query.set('location', params.location);
+    if (params?.jobType) query.set('jobType', params.jobType);
+    if (params?.page !== undefined) query.set('page', params.page.toString());
+    if (params?.size !== undefined) query.set('size', params.size.toString());
+
+    const qs = query.toString();
+    const endpoint = `/jobs${qs ? `?${qs}` : ''}`;
+    return request<PageResponse<Job>>(endpoint);
   },
 
   async getJobById(id: number): Promise<Job> {

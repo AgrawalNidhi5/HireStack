@@ -64,6 +64,23 @@ public class JobService {
     }
 
     @Transactional(readOnly = true)
+    public org.springframework.data.domain.Page<Job> getAllJobsPaged(
+            String keyword, String location, String jobType, org.springframework.data.domain.Pageable pageable) {
+
+        if ((keyword == null || keyword.isBlank())
+                && (location == null || location.isBlank())
+                && (jobType == null || jobType.isBlank())) {
+            return jobRepository.findByActiveTrueOrderByCreatedAtDesc(pageable);
+        }
+
+        String searchKeyword = (keyword != null && !keyword.isBlank()) ? keyword.trim() : null;
+        String searchLocation = (location != null && !location.isBlank()) ? location.trim() : null;
+        String searchJobType = (jobType != null && !jobType.isBlank()) ? jobType.trim() : null;
+
+        return jobRepository.searchJobsPaged(searchKeyword, searchLocation, searchJobType, pageable);
+    }
+
+    @Transactional(readOnly = true)
     public Job getJobById(Long id) {
         return jobRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
