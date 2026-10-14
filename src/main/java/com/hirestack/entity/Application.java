@@ -48,6 +48,10 @@ public class Application {
         return id;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public User getStudent() {
         return student;
     }
