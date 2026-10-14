@@ -9,6 +9,7 @@ import com.hirestack.repository.ApplicationRepository;
 import com.hirestack.repository.JobRepository;
 import com.hirestack.repository.UserRepository;
 import com.hirestack.security.JwtService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -99,6 +100,17 @@ class HireStackWorkflowIntegrationTest {
 
         // Dynamically create an application for status tests
         testApplication = applicationRepository.save(new Application(student, recruiterJob));
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (testApplication != null && testApplication.getId() != null) {
+            applicationRepository.findById(testApplication.getId()).ifPresent(applicationRepository::delete);
+        }
+        if (recruiterJob != null && recruiterJob.getId() != null) {
+            applicationRepository.findByJobIdOrderByAppliedAtDesc(recruiterJob.getId()).forEach(applicationRepository::delete);
+            jobRepository.findById(recruiterJob.getId()).ifPresent(jobRepository::delete);
+        }
     }
 
     @Test

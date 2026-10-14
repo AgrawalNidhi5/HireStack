@@ -94,6 +94,23 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Companies Logo Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
+        <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">
+          Top Tech Teams Actively Hiring on HireStack
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 py-3 px-6 bg-white rounded-2xl border border-slate-200/70 shadow-xs">
+          <span className="font-black text-sm sm:text-base tracking-tight text-blue-600">Razorpay</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-orange-500">Swiggy</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-sky-600">Atlassian</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-zinc-900">CRED</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-blue-500">Microsoft</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-amber-500">Flipkart</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-red-500">Zomato</span>
+          <span className="font-black text-sm sm:text-base tracking-tight text-purple-600">PhonePe</span>
+        </div>
+      </section>
+
       {/* Feature Highlights */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

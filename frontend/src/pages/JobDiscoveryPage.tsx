@@ -17,6 +17,7 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
+  Sparkles,
 } from 'lucide-react';
 
 export const JobDiscoveryPage: React.FC = () => {
@@ -132,72 +133,165 @@ export const JobDiscoveryPage: React.FC = () => {
 
   const hasActiveFilters = Boolean(keyword || location || jobType);
 
+  const applyQuickFilter = (type: 'all' | 'remote' | 'internship' | 'fulltime' | 'java' | 'react') => {
+    switch (type) {
+      case 'all':
+        clearFilters();
+        break;
+      case 'remote':
+        setLocation('Remote');
+        break;
+      case 'internship':
+        setJobType('Internship');
+        break;
+      case 'fulltime':
+        setJobType('Full-Time');
+        break;
+      case 'java':
+        setKeyword('Java');
+        break;
+      case 'react':
+        setKeyword('React');
+        break;
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Search Header */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Find Your Next Engineering Opportunity
+      {/* Modern Search Hero Header */}
+      <div className="bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-indigo-950/10 space-y-6 relative overflow-hidden">
+        {/* Ambient glow effects */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-10 left-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative space-y-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold backdrop-blur-sm">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Campus Placements & Early-Career Opportunities</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            Explore Verified Engineering Openings
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Browse verified tech jobs and internships directly from campus recruiters
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Apply directly to premier product engineering teams with transparent salary packages and real-time status tracking.
           </p>
         </div>
 
         {/* Search & Filter Bar */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div className="relative md:col-span-2">
-            <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Job title, company, or skills (e.g. Java, Spring Boot)"
-              className="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
-            />
-          </div>
+        <div className="relative bg-white/10 backdrop-blur-md p-2.5 rounded-2xl border border-white/15 shadow-2xl">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+            <div className="relative md:col-span-2">
+              <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                placeholder="Search by role, company, or tech stack (e.g. Java, React)..."
+                className="w-full pl-10 pr-3 py-2.5 bg-white text-slate-900 placeholder:text-slate-400 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-medium"
+              />
+            </div>
 
-          <div className="relative">
-            <MapPin className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="Location (e.g. Pune, Remote)"
-              className="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
-            />
-          </div>
+            <div className="relative">
+              <MapPin className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder="Location (e.g. Bangalore, Remote)"
+                className="w-full pl-10 pr-3 py-2.5 bg-white text-slate-900 placeholder:text-slate-400 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-medium"
+              />
+            </div>
 
-          <div>
-            <select
-              value={jobType}
-              onChange={(e) => setJobType(e.target.value)}
-              className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
-            >
-              <option value="">All Employment Types</option>
-              <option value="Full-Time">Full-Time</option>
-              <option value="Internship">Internship</option>
-              <option value="Contract">Contract</option>
-              <option value="Part-Time">Part-Time</option>
-            </select>
+            <div>
+              <select
+                value={jobType}
+                onChange={(e) => setJobType(e.target.value)}
+                className="w-full px-3 py-2.5 bg-white text-slate-800 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-medium"
+              >
+                <option value="">All Employment Types</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Internship">Internship</option>
+                <option value="Contract">Contract</option>
+                <option value="Part-Time">Part-Time</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        {hasActiveFilters && (
-          <div className="flex items-center justify-between text-xs pt-1">
-            <span className="text-slate-500">
-              Filtering results {keyword && `matching "${keyword}"`} {location && `in "${location}"`} {jobType && `(${jobType})`}
-            </span>
+        {/* Quick Filter Pill Chips */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+          <span className="text-slate-400 font-medium">Quick Filters:</span>
+          <button
+            onClick={() => applyQuickFilter('all')}
+            className={`px-3 py-1 rounded-full font-semibold transition-all ${
+              !hasActiveFilters
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'bg-white/10 hover:bg-white/20 text-slate-300'
+            }`}
+          >
+            All Openings
+          </button>
+          <button
+            onClick={() => applyQuickFilter('remote')}
+            className={`px-3 py-1 rounded-full font-semibold transition-all ${
+              location.toLowerCase().includes('remote')
+                ? 'bg-indigo-600 text-white'
+                : 'bg-white/10 hover:bg-white/20 text-slate-300'
+            }`}
+          >
+            🏠 Remote
+          </button>
+          <button
+            onClick={() => applyQuickFilter('internship')}
+            className={`px-3 py-1 rounded-full font-semibold transition-all ${
+              jobType === 'Internship'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-white/10 hover:bg-white/20 text-slate-300'
+            }`}
+          >
+            🎓 Summer Internships
+          </button>
+          <button
+            onClick={() => applyQuickFilter('fulltime')}
+            className={`px-3 py-1 rounded-full font-semibold transition-all ${
+              jobType === 'Full-Time'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-white/10 hover:bg-white/20 text-slate-300'
+            }`}
+          >
+            💼 Full-Time SDE
+          </button>
+          <button
+            onClick={() => applyQuickFilter('java')}
+            className={`px-3 py-1 rounded-full font-semibold transition-all ${
+              keyword.toLowerCase() === 'java'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-white/10 hover:bg-white/20 text-slate-300'
+            }`}
+          >
+            ☕ Java & Spring
+          </button>
+          <button
+            onClick={() => applyQuickFilter('react')}
+            className={`px-3 py-1 rounded-full font-semibold transition-all ${
+              keyword.toLowerCase() === 'react'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-white/10 hover:bg-white/20 text-slate-300'
+            }`}
+          >
+            ⚛️ React & Frontend
+          </button>
+
+          {hasActiveFilters && (
             <button
               onClick={clearFilters}
-              className="text-indigo-600 hover:text-indigo-700 font-semibold flex items-center gap-1"
+              className="ml-auto inline-flex items-center gap-1 text-slate-300 hover:text-white font-medium"
             >
               <X className="w-3.5 h-3.5" />
-              Reset filters
+              <span>Clear filters</span>
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Notification Toast */}

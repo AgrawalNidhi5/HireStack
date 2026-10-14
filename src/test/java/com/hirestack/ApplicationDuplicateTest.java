@@ -7,6 +7,7 @@ import com.hirestack.repository.ApplicationRepository;
 import com.hirestack.repository.JobRepository;
 import com.hirestack.repository.UserRepository;
 import com.hirestack.security.JwtService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -86,6 +87,14 @@ class ApplicationDuplicateTest {
         testJobId = savedJob.getId();
 
         studentToken = jwtService.generateToken(testStudent.getEmail(), "STUDENT");
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (testJobId != null) {
+            applicationRepository.findByJobIdOrderByAppliedAtDesc(testJobId).forEach(applicationRepository::delete);
+            jobRepository.findById(testJobId).ifPresent(jobRepository::delete);
+        }
     }
 
     @Test
