@@ -1,4 +1,4 @@
-package com.hirestack;
+﻿package com.hirestack;
 
 import com.hirestack.entity.Application;
 import com.hirestack.entity.ApplicationStatus;
@@ -69,15 +69,15 @@ class HireStackWorkflowIntegrationTest {
         String suffix = String.valueOf(System.currentTimeMillis() % 100000);
 
         student = userRepository.findByEmail("nidhi@test.com").orElseGet(() ->
-                userRepository.save(new User("Nidhi", "nidhi@test.com", passwordEncoder.encode("REMOVED_DEMO_PASSWORD"), Role.STUDENT))
+                userRepository.save(new User("Nidhi", "nidhi@test.com", passwordEncoder.encode(java.util.UUID.randomUUID().toString()), Role.STUDENT))
         );
 
         recruiter = userRepository.findByEmail("recruiter@hirestack.com").orElseGet(() ->
-                userRepository.save(new User("HireStack Recruiter", "recruiter@hirestack.com", passwordEncoder.encode("REMOVED_DEMO_PASSWORD"), Role.RECRUITER))
+                userRepository.save(new User("HireStack Recruiter", "recruiter@hirestack.com", passwordEncoder.encode(java.util.UUID.randomUUID().toString()), Role.RECRUITER))
         );
 
         otherRecruiter = userRepository.findByEmail("other.recruiter@hirestack.com").orElseGet(() ->
-                userRepository.save(new User("Other Recruiter", "other.recruiter@hirestack.com", passwordEncoder.encode("REMOVED_DEMO_PASSWORD"), Role.RECRUITER))
+                userRepository.save(new User("Other Recruiter", "other.recruiter@hirestack.com", passwordEncoder.encode(java.util.UUID.randomUUID().toString()), Role.RECRUITER))
         );
 
         studentToken = jwtService.generateToken(student.getEmail(), "STUDENT");
@@ -248,3 +248,4 @@ class HireStackWorkflowIntegrationTest {
                 .andExpect(jsonPath("$.status").value(400));
     }
 }
+

@@ -1,4 +1,4 @@
-package com.hirestack;
+﻿package com.hirestack;
 
 import com.hirestack.entity.Job;
 import com.hirestack.entity.Role;
@@ -61,14 +61,14 @@ class ApplicationDuplicateTest {
         User testStudent = userRepository.save(new User(
                 "Dup Student " + uniqueSuffix,
                 "dup_student_" + uniqueSuffix + "@hirestack.test",
-                passwordEncoder.encode("REMOVED_DEMO_PASSWORD"),
+                passwordEncoder.encode(java.util.UUID.randomUUID().toString()),
                 Role.STUDENT
         ));
 
         User testRecruiter = userRepository.save(new User(
                 "Dup Recruiter " + uniqueSuffix,
                 "dup_recruiter_" + uniqueSuffix + "@hirestack.test",
-                passwordEncoder.encode("REMOVED_DEMO_PASSWORD"),
+                passwordEncoder.encode(java.util.UUID.randomUUID().toString()),
                 Role.RECRUITER
         ));
 
@@ -117,3 +117,4 @@ class ApplicationDuplicateTest {
                 .andExpect(jsonPath("$.message").value("You have already applied for this job"));
     }
 }
+
