@@ -1,4 +1,4 @@
-﻿package com.hirestack;
+package com.hirestack;
 
 import com.hirestack.entity.Job;
 import com.hirestack.entity.Role;
